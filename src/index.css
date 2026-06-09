@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #F2F0E9; /* Fallback */
+    font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+    color: #1A1A1A;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  /* Efeito de ruído analógico */
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+
+  /* Efeitos de Transição Premium */
+  .transition-premium {
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  /* Efeito Magnético no Botão */
+  .btn-magnetic {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.4s ease, border-color 0.4s ease;
+  }
+
+  .btn-magnetic:hover {
+    transform: scale(1.03) translateY(-1px);
+  }
+
+  .btn-magnetic:active {
+    transform: scale(0.97);
+  }
+
+  /* Slide background effect */
+  .btn-slide-bg {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-slide-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    transition: all 0.6s ease;
+  }
+
+  .btn-slide-bg:hover::before {
+    left: 100%;
+  }
+
+  /* Status pulser */
+  .status-pulse {
+    position: relative;
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: #10B981;
+    border-radius: 50%;
+  }
+
+  .status-pulse::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 16px;
+    height: 16px;
+    background-color: #10B981;
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: status-pulsing 1.8s infinite cubic-bezier(0.25, 0, 0, 1);
+  }
+
+  /* Animação EKG */
+  .ekg-line {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: ekg-pulse 4s infinite linear;
+  }
+
+  /* Ocultar barra de rolagem mas manter funcionalidade */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes status-pulsing {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes ekg-pulse {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Custom Scrollbar for modern looks */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F2F0E9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2E4036;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #CC5833;
+}
